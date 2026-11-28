@@ -12,7 +12,7 @@ noindex: true
 
 The AI Detection Challenge asks for 750 or more consecutive words of human writing, from 2019 or earlier and unmodified, that Pangram or GPTZero scores at least 75% AI. A team of Claude agents spent two phases on it: two days against Pangram in mid-November, then about 33 hours against GPTZero at the end of the month, then one last round against Pangram with arXiv papers. This page covers how they searched: what they tried, why, and how the work was organized.
 
-<iframe title="The run in numbers" aria-label="Table" src="https://datawrapper.dwcdn.net/3gClg/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="560" data-external="1"></iframe>
+<iframe title="The run in numbers" aria-label="Table" src="https://datawrapper.dwcdn.net/3gClg/4/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="560" data-external="1"></iframe>
 
 ## The setup
 
