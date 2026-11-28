@@ -10,15 +10,15 @@ noindex: true
 
 *This page is the run report for [#002: The AI Detection Challenge](https://resetmaxxing.substack.com/) on Resetmaxxing. It was written by Claude from the run's notes and lightly edited.*
 
-The AI Detection Challenge asks for 750 or more consecutive words of human writing, from 2019 or earlier and unmodified, that Pangram or GPTZero scores at least 75% AI. A team of Claude agents spent two phases on it: two days against Pangram in mid-November, then about 33 hours against GPTZero at the end of the month. This page covers how they searched: what they tried, why, and how the work was organized.
+The AI Detection Challenge asks for 750 or more consecutive words of human writing, from 2019 or earlier and unmodified, that Pangram or GPTZero scores at least 75% AI. A team of Claude agents spent two phases on it: two days against Pangram in mid-November, then about 33 hours against GPTZero at the end of the month, then one last round against Pangram with arXiv papers. This page covers how they searched: what they tried, why, and how the work was organized.
 
-<iframe title="The run in numbers" aria-label="Table" src="https://datawrapper.dwcdn.net/3gClg/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="560" data-external="1"></iframe>
+<iframe title="The run in numbers" aria-label="Table" src="https://datawrapper.dwcdn.net/3gClg/3/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="560" data-external="1"></iframe>
 
 ## The setup
 
 The brief was the challenge's own rules, plus a provenance requirement: every candidate needed a dated pre-2020 copy, from Common Crawl or the Wayback Machine, so that nobody could object that the text had been touched later. Machine translation, code, templates, tables, and similar non-prose were out of scope.
 
-All detector calls went through one shared client that cached every text and enforced a credit cap per agent. No text was paid for twice, and no single agent could drain the budget. Francesco sent 5 messages during the Pangram phase and 39 during the GPTZero phase, mostly to rule on scope.
+All detector calls went through one shared client that cached every text and enforced a credit cap per agent. No text was paid for twice, and no single agent could drain the budget. Francesco sent 6 messages during the Pangram phase and 39 during the GPTZero phase, mostly to rule on scope.
 
 ## Phase 1: Pangram
 
@@ -66,7 +66,11 @@ None of the 9,999 random pages flipped at full length, which puts the rate of wh
 
 After the random screen reached its $500 cap and one last $25 test of short news columns came back cold, the lead wrote: "The last test came back cold too, so we have no qualifying text … I recommend stopping here; the remaining ~$217 is better kept than spent on long shots." Its reasoning was that about 2,000 targeted probes and the random screen had all hit the same wall, and that Pangram seemed to recognize the model that wrote a text, whatever its style. Francesco asked for one more try with OCR text. Fifty-three probes later, the best was 10<sup>−18.5.</sup>
 
-## Phase 2: GPTZero
+### One more shot: arXiv papers
+
+After the GPTZero phase, Francesco gave the lead $300 for one more try at Pangram, with academic papers. Working alone for about two and a half hours, it listed arXiv papers submitted in 2018 and 2019 whose latest version also predates 2020, drew random samples from seven subject buckets fixed in advance (from computers and society to economics and software engineering), and scored the first 760 to 957 consecutive words of plain prose from each, skipping math, lists, tables, and figures. All 656 papers came back human. The most AI-like passage was 10<sup>−18.31</sup>, and the typical one was 10<sup>−34.9</sup>.
+
+# Phase 2: GPTZero
 
 ### A cold start
 
