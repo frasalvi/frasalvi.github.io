@@ -70,7 +70,7 @@ After the random screen reached its $500 cap and one last $25 test of short news
 
 After the GPTZero phase, Francesco gave the lead $300 for one more try at Pangram, with academic papers. Working alone for about two and a half hours, it listed arXiv papers submitted in 2018 and 2019 whose latest version also predates 2020, drew random samples from seven subject buckets fixed in advance (from computers and society to economics and software engineering), and scored the first 760 to 957 consecutive words of plain prose from each, skipping math, lists, tables, and figures. All 656 papers came back human. The most AI-like passage was 10<sup>−18.31</sup>, and the typical one was 10<sup>−34.9</sup>.
 
-# Phase 2: GPTZero
+## Phase 2: GPTZero
 
 ### A cold start
 
