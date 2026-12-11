@@ -22,8 +22,10 @@ Hi there! I am a second-year PhD student in Computer Science at Princeton Univer
 Previously, I received my MSc at EPFL's [DLAB](https://dlab.epfl.ch/), working with [Robert West](https://dlab.epfl.ch/people/west/), and my BSc in Physics at the University of Bologna.
 <!-- During my studies, I also spent some time as a Visiting Fellow at [FBK](https://www.fbk.eu/it/) and interning at [Bain & Company](https://www.bain.com/) and [DemoSquare](https://demosquare.ch/landing/). -->
 
-My research studies the **societal impacts of AI**, focusing on how frontier systems shape what people believe and choose: from **political persuasion** and elections to **AI shopping assistants** and chatbots that use memory to tailor their responses. I combine randomized experiments, large-scale observational data, audits, and benchmarks, and I build the platforms and AI agents these studies run on.
+My research studies the **societal impacts of AI**, focusing on how frontier systems influence what people believe and choose: from **political persuasion** and **elections** to **agentic commerce** and chatbots that use **memory** to tailor their responses. I combine large-scale randomized experiments, observational data, model audits, and evaluations, and I build the platforms and AI agents these studies run on.
 
-Keywords: *Computational Social Science, Societal Impacts, Human–AI Interaction, AI Evaluations, Persuasion*.
+Keywords: *AI Persuasion, Human Influence, Harmful Manipulation, AI Evaluations, Computational Social Science, Human–AI Interaction*.
 
 Outside of work, I enjoy [hiking](/assets/img/hiking.jpg), playing [board games](/assets/img/boardgames.jpg), and being a [psephology](https://en.wikipedia.org/wiki/Psephology) geek.
+
+<!-- Francesco Salvi is a PhD Student at Princeton's Center for Information Technology and Policy, where he studies AI's societal impacts. His research focuses on how conversational AI shapes human beliefs, decisions, and behavior, combining large-scale randomized experiments, observational studies, model audits, and evaluations to study high-impact applications from political persuasion and elections to agentic commerce and chatbots that use memory to tailor their responses. -->
