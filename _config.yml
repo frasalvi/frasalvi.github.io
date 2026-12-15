@@ -232,6 +232,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "resetmaxxing"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
@@ -241,7 +245,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "resetmaxxing/*"]
   uglifier_args:
     harmony: true
 
