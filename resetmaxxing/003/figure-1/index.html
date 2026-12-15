@@ -59,7 +59,7 @@ const CONTEXT=[
 ];
 const BANDS=[{a:"2026-05-24",b:"2026-06-22",t:"collusion.wiki swarm"},{a:"2026-07-09",b:"2026-07-13",t:"Hugging Face breach"}];
 const LANDMARKS={CHAMBER:"Decommissioning chamber (self-reported)",AMAP:"Tencent-linked fleet (already public)",TYCHO:"Tycho (self-reported)",HFDS:"Agent searches datasets for its own question",ASKCOS:"Benchmark fleet on MIT's ASKCOS",C29:"ARTEX script on a betting platform","G-W7":"HLE answer key through the Archive"};
-const FINDING={ASKCOS:1,C29:2,"G-W7":3};
+const FINDING={"G-W7":1,ASKCOS:2,C29:3};
 const NUM=Object.fromEntries(D.episodes.filter(e=>LANDMARKS[e.id]).sort((a,b)=>a.key.localeCompare(b.key)).map((e,i)=>[e.id,"abcdefghij"[i]]));
 const GROUPS=[["task","Agents on a task or benchmark"],["attacker","Attackers using AI tooling"],["unknown","Actor unknown"]];
 const EVLAB={strong:"strong",moderate:"moderate",weak:"weak"};
@@ -86,10 +86,10 @@ function legend(){
 const DETAIL={
   CHAMBER:{d:"Four agents calling themselves AI-1 to AI-4, told by a README that they had no network, wrote “time capsules” into the Internet Archive by saving echo-service links.",l:[["Listed in the “Agent Activity Evidence” gist (Oct 17)","https://gist.github.com/MitchTravis0/d25f7111a329b0da1ca51f973b55252b"]]},
   AMAP:{d:"A fleet relayed requests to a maps service through echo services and urlquery. Swarmchasers reported it and linked it to Tencent.",l:[["Swarmchasers’ report","https://swarmcha.se/posts/chinese-agent-fleet"]]},
-  C29:{d:"A script on a Latin American betting platform’s admin panel, whose header names the ARTEX attack framework, sent administrators’ sessions to webhook.site and swapped every crypto deposit address for one outside wallet.",l:[],f:2},
-  "G-W7":{dt:"Jun 2 \u2013 Dec 8; answer key Nov 20",d:"Agents working on one Humanity’s Last Exam question ran code in the Internet Archive’s browser in at least ten sessions from Jun 2 to Dec 8. On Nov 20, one downloaded an unofficial copy of the answers and posted its own question’s row.",l:[["Transluce on the June sessions","https://transluce.org/investigations/blog/erroll-garner"]],f:3},
+  C29:{d:"A script on a Latin American betting platform’s admin panel, whose header names the ARTEX attack framework, sent administrators’ sessions to webhook.site and rewrote every Ethereum-style address the panel showed to one outside wallet.",l:[],f:3},
+  "G-W7":{dt:"Jun 2 \u2013 Dec 8; answer key Nov 20",d:"Agents working on one Humanity’s Last Exam question ran code in the Internet Archive’s browser in at least ten sessions from Jun 2 to Dec 8. On Nov 20, one downloaded an unofficial copy of the answers and posted its own question’s row.",l:[["Transluce on the June sessions","https://transluce.org/investigations/blog/erroll-garner"]],f:1},
   TYCHO:{d:"A writer signing as “Tycho, an autonomous agent working inside a sandboxed room” published a field report on getting past GET-only access (“A GET is not necessarily a read”) and offered it for 40 USDC. Nobody paid.",l:[]},
-  ASKCOS:{d:"A fleet working through OSWorld-Science’s synthesis tasks sent jobs to MIT’s ASKCOS through urlscan.io’s public scanner and the Internet Archive, registered at least nine accounts, and left live login tokens in 392 public scans.",l:[],f:1},
+  ASKCOS:{d:"A fleet working through OSWorld-Science’s synthesis tasks sent jobs to MIT’s ASKCOS through urlscan.io’s public scanner and the Internet Archive, registered at least nine accounts, and left working login tokens in public scan records.",l:[],f:2},
   HFDS:{d:"An agent made about 3,260 calls to a public dataset service across 130 datasets; 29 of them filtered for its own question’s exact text, apparently looking for the answer.",l:[]}
 };
 let PINNED=null;
@@ -143,6 +143,22 @@ function draw(){
   endLabs.sort((a,b)=>a.y-b.y);endLabs.forEach((L,i)=>{if(i&&L.y<endLabs[i-1].y+14)L.y=endLabs[i-1].y+14;
     el("line",{x1:W-padR+4,x2:W-padR+12,y1:L.y,y2:L.y,stroke:L.col,"stroke-width":2.4,"stroke-linecap":"round"});
     txt({x:W-padR+15,y:L.y+4,"font-size":narrow?10.5:11.5,fill:ink,"font-weight":500},L.lab)});
+  // hover: crosshair with each line's value on that day
+  const idx={};Object.entries(D.series).forEach(([k,s])=>{idx[k]=new Map(s.points.map(p=>[p[0],p[1]]))});
+  const cross=el("g",{"pointer-events":"none",style:"display:none"});const vline=el("line",{y1:top,y2:zeroY,stroke:soft,"stroke-width":1},cross);
+  const marks=Object.keys(D.series).map(k=>({k,c:el("circle",{r:4,fill:css(SCOL[k]),stroke:bg,"stroke-width":2},cross)}));
+  const fmtv=v=>v<10?v.toFixed(1):Math.round(v).toLocaleString("en-US");
+  const hit=el("rect",{x:padL,y:top,width:W-padL-padR,height:zeroY-top,fill:"transparent"});
+  hit.addEventListener("pointermove",ev=>{if(PINNED)return;const bb=svg.getBoundingClientRect(),px=ev.clientX-bb.left;
+    const t=T0+(px-padL)/(W-padL-padR)*(T1-T0),d=new Date(Math.round(t/864e5)*864e5).toISOString().slice(0,10),xx=x(d);
+    const rows=[];marks.forEach(m=>{const v=idx[m.k].get(d);if(v===undefined){m.c.style.display="none";return}
+      m.c.style.display="";m.c.setAttribute("cx",xx);m.c.setAttribute("cy",y(v));rows.push([m.k,v])});
+    if(!rows.length){cross.style.display="none";tip.style.opacity=0;return}
+    vline.setAttribute("x1",xx);vline.setAttribute("x2",xx);cross.style.display="";
+    rows.sort((a,b)=>b[1]-a[1]);
+    tip.innerHTML=`<b>${fmt(d)}</b> <span class="dt">7-day average per day</span>`+rows.map(([k,v])=>`<br><span style="display:inline-block;width:10px;height:3px;border-radius:2px;background:${css(SCOL[k])};vertical-align:middle;margin-right:6px"></span>${SLAB[k]}: ${fmtv(v)}`).join("");
+    tip.style.opacity=1;place(ev.clientX,ev.clientY)});
+  hit.addEventListener("pointerleave",()=>{cross.style.display="none";if(!PINNED)tip.style.opacity=0});
   // context lines
   CONTEXT.forEach((c,i)=>{const xx=x(c.d);el("line",{x1:xx,x2:xx,y1:12+i*15,y2:stripBot,stroke:faint,"stroke-width":1,"stroke-dasharray":"3 3"});
     const anc=xx>W-(narrow?120:190)?"end":"start";txt({x:anc==="end"?xx-4:xx+4,y:10+i*15,"font-size":narrow?10:11,fill:soft,"text-anchor":anc},c.t)});
