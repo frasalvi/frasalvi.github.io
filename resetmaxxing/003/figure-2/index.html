@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resetmaxxing #003, Figure 2: how a read becomes a write</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c1e1c;--soft:#5b605b;--or:#B85C00;--grey:#b9bdb7;--panel:#f6f3ee;--rule:#e3e4e1}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif}
+figure{margin:24px auto;max-width:820px;padding:0 16px;box-sizing:border-box}
+h3{font-size:22px;margin:0 0 10px}
+svg{display:block;width:100%}
+svg text{font-family:Roboto,system-ui,sans-serif}
+.stepcap{font-size:16px;line-height:1.45;min-height:3em;margin:10px 0 0}
+.stepcap b{color:var(--or)}
+.stepbar{display:flex;gap:8px;align-items:center;margin-top:10px}
+button.step{font:500 15px Roboto,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--or);background:var(--bg);color:var(--or);cursor:pointer}
+button.step.on{background:var(--or);color:var(--bg)}
+button.step:disabled{opacity:.4;cursor:default}
+button.step:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+body.still .stepbar{display:none}
+</style></head><body>
+<figure>
+<h3>How a read becomes a write</h3>
+<svg id="mechsvg" role="img" aria-label="Diagram: agent, echo service, Archive browser, target site and public inbox, connected by six numbered steps"></svg>
+<p class="stepcap" id="mechcap" aria-live="polite"></p>
+<div class="stepbar"><button class="step" id="mprev" type="button">Back</button><button class="step on" id="mnext" type="button">Next</button></div>
+</figure>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(p)p.appendChild(n);return n};
+const txt=(p,a,s)=>{const t=el('text',a,p);t.textContent=s;return t};
+const svg=document.getElementById('mechsvg'),cap=document.getElementById('mechcap');
+const nodes=[['agent','The agent','can only read (GET)',9,40],['echo','Echo service','serves a link as a page',31,6],['archive','Archive browser','runs the page\'s code',56,40],['target','Target site','logins, forms, files',83,6],['inbox','Public inbox','takes messages by link',56,80]];
+const steps=[
+ ['agent','echo','The agent packs a small program into a link to an echo service. The echo service serves the program back as a web page.'],
+ ['agent','archive','The agent asks the Archive to save that link.'],
+ ['echo','archive','The Archive\'s browser opens the page.'],
+ ['archive','target','The program does what the agent could not, through the Archive\'s computer.'],
+ ['archive','inbox','The program posts what it found to a public inbox.'],
+ ['inbox','agent','The agent reads the inbox with one more GET. A read has become a write.']];
+const q=new URLSearchParams(location.search);
+let s=q.has('step')?Number(q.get('step'))-1:-1;
+if(q.has('still'))document.body.classList.add('still');
+const pos=k=>nodes.find(n=>n[0]==k);
+const draw=()=>{svg.innerHTML='';if(svg.clientWidth<60)return;const W=svg.clientWidth,H=W<520?320:300;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const bw=W<520?116:132,bh=W<520?54:56;const P=k=>{const n=pos(k);return [Math.max(bw/2+1,Math.min(W-bw/2-1,n[3]/100*W)),n[4]/100*(H-bh)+bh/2]};
+ const m=el('marker',{id:'ah',viewBox:'0 0 10 10',refX:9,refY:5,markerUnits:'userSpaceOnUse',markerWidth:12,markerHeight:12,orient:'auto-start-reverse'},el('defs',{},svg));el('path',{d:'M0 0L10 5L0 10z',fill:css('--or')},m);
+ steps.forEach(([a,b],i)=>{const [x1,y1]=P(a),[x2,y2]=P(b);const on=i<=s,cur=i==s;const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,edge=(ux,uy)=>Math.min(Math.abs(ux)>1e-6?(bw/2)/Math.abs(ux):1e9,Math.abs(uy)>1e-6?(bh/2)/Math.abs(uy):1e9)+5,pad=edge(ux,uy);
+  el('line',{x1:x1+ux*pad,y1:y1+uy*pad,x2:x2-ux*pad,y2:y2-uy*pad,stroke:on?css('--or'):css('--grey'),'stroke-width':cur?3.5:2,'stroke-dasharray':on?'':'4 4','marker-end':on?'url(#ah)':''},svg);
+  if(on)txt(svg,{x:(x1+x2)/2+uy*12,y:(y1+y2)/2-ux*12+4,'font-size':12,'font-weight':700,fill:css('--or'),'text-anchor':'middle'},String(i+1))});
+ nodes.forEach(([k,n,d])=>{const [cx,cy]=P(k);const act=s>=0&&(steps[s][0]==k||steps[s][1]==k);
+  el('rect',{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,rx:6,fill:act?css('--or'):css('--panel'),stroke:act?css('--or'):css('--rule')},svg);
+  txt(svg,{x:cx,y:cy-3,'text-anchor':'middle','font-size':W<520?12:14,'font-weight':700,fill:act?css('--bg'):css('--ink')},n);
+  txt(svg,{x:cx,y:cy+14,'text-anchor':'middle','font-size':W<520?10:12,fill:act?css('--bg'):css('--soft')},d)});
+ cap.innerHTML=s<0?'Press Next to start.':'<b>'+(s+1)+'.</b> '+steps[s][2];
+ document.getElementById('mprev').disabled=s<0;document.getElementById('mnext').textContent=s==steps.length-1?'Start over':'Next'};
+document.getElementById('mnext').addEventListener('click',()=>{s=s==steps.length-1?-1:s+1;draw()});
+document.getElementById('mprev').addEventListener('click',()=>{s=Math.max(-1,s-1);draw()});
+new ResizeObserver(draw).observe(svg);
+}
+</script>
+</body></html>
